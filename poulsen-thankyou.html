@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You — Poulsen Medical</title>
+  <style>
+    @font-face {
+      font-family: 'Merriweather';
+      src: url('Merriweather.woff') format('woff');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'TASA Orbiter';
+      src: url('TASAOrbiter-Regular.woff') format('woff');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'TASA Orbiter';
+      src: url('TASAOrbiter-Medium.woff') format('woff');
+      font-weight: 500; font-style: normal; font-display: swap;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:     #2563EB;
+      --black:    #0A0A0A;
+      --gray-50:  #F9F9F9;
+      --gray-200: #E6E6E6;
+      --gray-400: #9A9A9A;
+      --gray-600: #5C5C5C;
+      --white:    #FFFFFF;
+      --serif:    'Merriweather', Georgia, 'Times New Roman', serif;
+      --sans:     'TASA Orbiter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .page {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 52px 44px 72px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header (same as form) ── */
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 22px;
+      margin-bottom: 64px;
+    }
+
+    .logo { width: 54px; height: 54px; flex-shrink: 0; margin-top: 6px; }
+
+    .header-text h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+    }
+
+    .header-sub {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .header-sub-bar {
+      width: 3px;
+      height: 14px;
+      background: var(--blue);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .header-sub p {
+      font-size: 0.8rem;
+      color: var(--gray-600);
+      letter-spacing: 0.025em;
+    }
+
+    /* ── Main content ── */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 0 0 40px;
+    }
+
+    .checkmark {
+      width: 52px;
+      height: 52px;
+      margin-bottom: 32px;
+    }
+
+    .divider-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .divider-accent {
+      width: 3px;
+      height: 42px;
+      background: var(--blue);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      font-size: 0.67rem;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+    }
+
+    .thank-you-heading {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--black);
+      margin-bottom: 24px;
+    }
+
+    .thank-you-body {
+      font-size: 0.95rem;
+      color: var(--gray-600);
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 48px;
+    }
+
+    .thank-you-body strong { color: var(--black); font-weight: 500; }
+
+    /* ── Detail card ── */
+    .detail-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 24px 28px;
+      max-width: 480px;
+      width: 100%;
+      margin-bottom: 48px;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .detail-row:first-child { padding-top: 0; }
+    .detail-row:last-child  { padding-bottom: 0; border-bottom: none; }
+
+    .detail-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--blue);
+    }
+
+    .detail-text { font-size: 0.86rem; color: var(--gray-600); line-height: 1.5; }
+    .detail-text strong { color: var(--black); font-weight: 500; }
+
+    /* ── Actions ── */
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-back {
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      background: var(--blue);
+      border: none;
+      border-radius: 5px;
+      padding: 12px 32px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.15s;
+    }
+
+    .btn-back:hover { background: #1D4ED8; }
+
+    .btn-print {
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      color: var(--gray-600);
+      background: none;
+      border: 1px solid var(--gray-200);
+      border-radius: 5px;
+      padding: 12px 24px;
+      cursor: pointer;
+      letter-spacing: 0.025em;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .btn-print:hover { border-color: var(--black); color: var(--black); }
+
+    /* ── Footer ── */
+    .page-footer {
+      margin-top: auto;
+      padding-top: 24px;
+      border-top: 1px solid var(--gray-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand { display: flex; align-items: center; gap: 9px; }
+    .footer-logo  { width: 22px; height: 22px; opacity: 0.35; }
+    .footer-text  { font-size: 0.7rem; color: var(--gray-400); letter-spacing: 0.045em; }
+    .footer-note  { font-size: 0.7rem; color: var(--gray-400); letter-spacing: 0.025em; }
+
+    /* ── Responsive ── */
+    @media (max-width: 620px) {
+      .page { padding: 28px 18px 52px; }
+      .page-header { gap: 14px; }
+      .logo { width: 42px; height: 42px; }
+      .page-footer { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media print {
+      .btn-back, .btn-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <header class="page-header">
+    <svg class="logo" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="22" cy="26" r="20" stroke="#0A0A0A" stroke-width="2"/>
+      <circle cx="22" cy="26" r="11" stroke="#0A0A0A" stroke-width="2"/>
+      <circle cx="22" cy="26" r="3.5" fill="#0A0A0A"/>
+      <line x1="29" y1="26" x2="52" y2="26" stroke="#0A0A0A" stroke-width="2" stroke-dasharray="4.5 3"/>
+      <circle cx="52" cy="26" r="2.5" fill="#0A0A0A"/>
+    </svg>
+    <div class="header-text">
+      <h1>Poulsen Medical</h1>
+      <div class="header-sub">
+        <div class="header-sub-bar"></div>
+        <p>Interventional and Diagnostic Radiology</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="content">
+
+    <div class="divider-line">
+      <div class="divider-accent"></div>
+      <span class="eyebrow">Endorsement Received</span>
+    </div>
+
+    <h2 class="thank-you-heading">Thank you for<br>your endorsement.</h2>
+
+    <p class="thank-you-body">
+      Your professional endorsement of <strong>Dr. Daniel Poulsen, MD, PhD</strong> has been
+      successfully submitted to Poulsen Medical. We genuinely appreciate you taking the time
+      to share your experience.
+    </p>
+
+    <div class="detail-card">
+
+      <div class="detail-row">
+        <!-- envelope icon -->
+        <svg class="detail-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="16" height="12" rx="2"/>
+          <polyline points="2,4 10,11 18,4"/>
+        </svg>
+        <span class="detail-text">A copy has been sent to <strong>dr@poulsenmedical.com</strong></span>
+      </div>
+
+      <div class="detail-row">
+        <!-- shield icon -->
+        <svg class="detail-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 2L3 5v5c0 4 3.5 7 7 8 3.5-1 7-4 7-8V5L10 2z"/>
+        </svg>
+        <span class="detail-text">Your information is held in accordance with Poulsen Medical's privacy policy and will only be used for <strong>professional or credentialing purposes</strong> as consented.</span>
+      </div>
+
+      <div class="detail-row">
+        <!-- chat icon -->
+        <svg class="detail-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 4h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6l-4 3V5a1 1 0 0 1 1-1z"/>
+        </svg>
+        <span class="detail-text">Questions? Reach us at <strong><a href="mailto:dr@poulsenmedical.com" style="color:inherit">dr@poulsenmedical.com</a></strong> or <strong>315-212-9854</strong></span>
+      </div>
+
+    </div>
+
+    <div class="actions">
+      <a class="btn-back" href="index.html">Submit Another Endorsement</a>
+      <button class="btn-print" onclick="window.print()">Print This Page</button>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="page-footer">
+    <div class="footer-brand">
+      <svg class="footer-logo" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="22" cy="26" r="20" stroke="#0A0A0A" stroke-width="2.5"/>
+        <circle cx="22" cy="26" r="11" stroke="#0A0A0A" stroke-width="2.5"/>
+        <circle cx="22" cy="26" r="3.5" fill="#0A0A0A"/>
+        <line x1="29" y1="26" x2="52" y2="26" stroke="#0A0A0A" stroke-width="2.5" stroke-dasharray="4.5 3"/>
+        <circle cx="52" cy="26" r="2.5" fill="#0A0A0A"/>
+      </svg>
+      <span class="footer-text">Poulsen Medical, P-LLC &nbsp;·&nbsp; Interventional Radiology</span>
+    </div>
+    <span class="footer-note">dr@poulsenmedical.com &nbsp;·&nbsp; 315-212-9854</span>
+  </footer>
+
+</div>
+</body>
+</html>

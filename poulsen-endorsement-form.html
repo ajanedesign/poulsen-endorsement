@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physician Endorsement Form — Poulsen Medical</title>
+  <style>
+    @font-face {
+      font-family: 'Merriweather';
+      src: url('Merriweather.woff') format('woff');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'TASA Orbiter';
+      src: url('TASAOrbiter-Regular.woff') format('woff');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'TASA Orbiter';
+      src: url('TASAOrbiter-Medium.woff') format('woff');
+      font-weight: 500; font-style: normal; font-display: swap;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:      #2563EB;
+      --blue-mid:  #1D4ED8;
+      --blue-tint: rgba(37,99,235,0.08);
+      --black:     #0A0A0A;
+      --gray-50:   #F9F9F9;
+      --gray-100:  #F4F4F4;
+      --gray-200:  #E6E6E6;
+      --gray-400:  #9A9A9A;
+      --gray-600:  #5C5C5C;
+      --white:     #FFFFFF;
+      --serif:     'Merriweather', Georgia, 'Times New Roman', serif;
+      --sans:      'TASA Orbiter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+      --radius:    5px;
+    }
+
+    html, body {
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .form-wrapper {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 52px 44px 72px;
+    }
+
+    /* ── Header ── */
+    .form-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 22px;
+      margin-bottom: 52px;
+    }
+
+    .logo { width: 54px; height: 54px; flex-shrink: 0; margin-top: 6px; }
+
+    .header-text h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      color: var(--black);
+    }
+
+    .header-sub {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .header-sub-bar {
+      width: 3px;
+      height: 14px;
+      background: var(--blue);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .header-sub p {
+      font-size: 0.8rem;
+      color: var(--gray-600);
+      letter-spacing: 0.025em;
+    }
+
+    /* ── Sections ── */
+    .form-section { margin-bottom: 44px; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .section-accent {
+      width: 3px;
+      height: 16px;
+      background: var(--blue);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 0.67rem;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gray-600);
+    }
+
+    /* ── Grid ── */
+    .field-grid   { display: grid; gap: 16px; }
+    .cols-2       { grid-template-columns: 1fr 1fr; }
+    .cols-sig     { grid-template-columns: 3fr 1.4fr; }
+
+    /* ── Field groups ── */
+    .field-group  { display: flex; flex-direction: column; gap: 7px; }
+
+    .field-label {
+      font-size: 0.63rem;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+    }
+
+    .field-prefilled {
+      font-size: 0.93rem;
+      color: var(--black);
+      padding: 10px 14px;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* ── Inputs ── */
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    textarea {
+      font-family: var(--sans);
+      font-size: 0.93rem;
+      color: var(--black);
+      padding: 10px 14px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      width: 100%;
+      min-height: 42px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--blue-tint);
+    }
+
+    input::placeholder, textarea::placeholder { color: var(--gray-400); }
+
+    input.error { border-color: #ef4444; }
+
+    textarea {
+      resize: vertical;
+      min-height: 130px;
+      line-height: 1.6;
+    }
+
+    /* ── Ratings Table ── */
+    .ratings-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .ratings-table thead th {
+      font-size: 0.67rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      text-align: center;
+      padding: 8px 8px 14px;
+    }
+
+    .ratings-table thead th:first-child { text-align: left; padding-left: 14px; }
+
+    .ratings-table tbody tr { border-top: 1px solid var(--gray-200); }
+    .ratings-table tbody tr:nth-child(odd) { background: var(--gray-50); }
+
+    .ratings-table tbody td {
+      padding: 13px 8px;
+      text-align: center;
+    }
+
+    .ratings-table tbody td:first-child {
+      font-size: 0.9rem;
+      text-align: left;
+      padding-left: 14px;
+      color: var(--black);
+    }
+
+    .radio-wrap { display: flex; justify-content: center; }
+
+    input[type="radio"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--gray-400);
+      border-radius: 50%;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+      transition: border-color 0.15s;
+    }
+
+    input[type="radio"]:hover:not(:checked) { border-color: var(--blue); }
+
+    input[type="radio"]:checked {
+      border-color: var(--blue);
+      background: var(--blue);
+    }
+
+    input[type="radio"]:checked::after {
+      content: '';
+      display: block;
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* ── Signature ── */
+    .signature-area {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      background: var(--white);
+      overflow: hidden;
+      cursor: crosshair;
+      position: relative;
+      transition: border-color 0.15s;
+    }
+
+    .signature-area:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-tint); }
+
+    .signature-area canvas {
+      display: block;
+      width: 100%;
+      height: 100px;
+      touch-action: none;
+    }
+
+    .sig-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      font-size: 0.78rem;
+      color: var(--gray-400);
+      letter-spacing: 0.04em;
+    }
+
+    .sig-clear-btn {
+      position: absolute;
+      top: 8px; right: 10px;
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      color: var(--gray-400);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 3px;
+      transition: color 0.15s;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .sig-clear-btn:hover { color: var(--black); }
+
+    /* ── Consent ── */
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 22px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 7px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .consent-row:hover { border-color: var(--blue); }
+
+    input[type="checkbox"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--gray-400);
+      border-radius: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 1px;
+      position: relative;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    input[type="checkbox"]:checked {
+      border-color: var(--blue);
+      background: var(--blue);
+    }
+
+    input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      left: 4px; top: 1px;
+      width: 8px; height: 12px;
+      border: 2px solid white;
+      border-left: none; border-top: none;
+      transform: rotate(45deg);
+    }
+
+    .consent-text {
+      font-size: 0.86rem;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+
+    .consent-text strong { color: var(--black); font-weight: 500; }
+
+    /* ── Actions ── */
+    .form-actions {
+      margin-top: 44px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-submit {
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      background: var(--blue);
+      border: none;
+      border-radius: var(--radius);
+      padding: 12px 36px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-submit:hover  { background: var(--blue-mid); }
+    .btn-submit:active { transform: translateY(1px); }
+
+    .btn-print {
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      color: var(--gray-600);
+      background: none;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 12px 26px;
+      cursor: pointer;
+      letter-spacing: 0.025em;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .btn-print:hover { border-color: var(--black); color: var(--black); }
+
+    /* ── Error banner ── */
+    .error-banner {
+      display: none;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 6px;
+      padding: 18px 22px;
+      margin-top: 28px;
+      font-size: 0.88rem;
+      color: #991B1B;
+      line-height: 1.55;
+    }
+    .error-banner a { color: #991B1B; text-decoration: underline; }
+
+    /* ── Footer ── */
+    .form-footer {
+      margin-top: 60px;
+      padding-top: 22px;
+      border-top: 1px solid var(--gray-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .footer-logo { width: 22px; height: 22px; opacity: 0.35; }
+
+    .footer-text {
+      font-size: 0.7rem;
+      color: var(--gray-400);
+      letter-spacing: 0.045em;
+    }
+
+    .footer-note {
+      font-size: 0.7rem;
+      color: var(--gray-400);
+      letter-spacing: 0.025em;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 620px) {
+      .form-wrapper { padding: 28px 18px 52px; }
+      .cols-2, .cols-sig { grid-template-columns: 1fr; }
+      .form-header { gap: 14px; }
+      .logo { width: 42px; height: 42px; }
+      .ratings-table thead th { font-size: 0.58rem; padding: 6px 4px 10px; }
+      .ratings-table tbody td:first-child { font-size: 0.8rem; padding-left: 10px; }
+      .ratings-table tbody td { padding: 12px 4px; }
+      .form-footer { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media print {
+      .btn-submit, .btn-print, .sig-clear-btn, .form-actions { display: none !important; }
+      .form-wrapper { padding: 20px 24px; }
+      body { font-size: 13px; }
+      input, textarea { border: 1px solid #ccc !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="form-wrapper">
+
+  <!-- Header -->
+  <header class="form-header">
+    <!-- Logo: crosshair / target (matches business card) -->
+    <svg class="logo" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="22" cy="26" r="20" stroke="#0A0A0A" stroke-width="2"/>
+      <circle cx="22" cy="26" r="11" stroke="#0A0A0A" stroke-width="2"/>
+      <circle cx="22" cy="26" r="3.5" fill="#0A0A0A"/>
+      <line x1="29" y1="26" x2="52" y2="26" stroke="#0A0A0A" stroke-width="2" stroke-dasharray="4.5 3"/>
+      <circle cx="52" cy="26" r="2.5" fill="#0A0A0A"/>
+    </svg>
+    <div class="header-text">
+      <h1>Physician Endorsement Form</h1>
+      <div class="header-sub">
+        <div class="header-sub-bar"></div>
+        <p>Professional Endorsement of Clinical Practice and Patient Care</p>
+      </div>
+    </div>
+  </header>
+
+  <form id="endorsementForm" novalidate>
+    <!-- FormSubmit configuration -->
+    <input type="hidden" name="_subject"  value="New Physician Endorsement — Poulsen Medical">
+    <input type="hidden" name="_next"     value="poulsen-thankyou.html">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha"  value="false">
+
+    <!-- 1 · Physician Being Endorsed -->
+    <section class="form-section" aria-labelledby="sec1">
+      <div class="section-header">
+        <div class="section-accent"></div>
+        <span class="section-title" id="sec1">Physician Being Endorsed</span>
+      </div>
+      <div class="field-grid cols-2" style="margin-bottom:16px">
+        <div class="field-group">
+          <span class="field-label">Full Name</span>
+          <div class="field-prefilled">Dr. Daniel Poulsen, MD, PhD</div>
+        </div>
+        <div class="field-group">
+          <span class="field-label">Specialty</span>
+          <div class="field-prefilled">Interventional Radiology</div>
+        </div>
+      </div>
+      <div class="field-grid">
+        <div class="field-group">
+          <span class="field-label">Practice / Organization</span>
+          <div class="field-prefilled">Poulsen Medical, P-LLC</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · Endorsing Physician Information -->
+    <section class="form-section" aria-labelledby="sec2">
+      <div class="section-header">
+        <div class="section-accent"></div>
+        <span class="section-title" id="sec2">Endorsing Physician Information</span>
+      </div>
+      <div class="field-grid cols-2" style="margin-bottom:16px">
+        <div class="field-group">
+          <label class="field-label" for="endorserName">Full Name</label>
+          <input type="text" id="endorserName" name="endorserName"
+                 placeholder="Your full name" autocomplete="name" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="endorserSpecialty">Specialty</label>
+          <input type="text" id="endorserSpecialty" name="endorserSpecialty"
+                 placeholder="Your specialty">
+        </div>
+      </div>
+      <div class="field-grid cols-2" style="margin-bottom:16px">
+        <div class="field-group">
+          <label class="field-label" for="endorserOrg">Practice / Organization</label>
+          <input type="text" id="endorserOrg" name="endorserOrg"
+                 placeholder="Your practice or organization">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="endorserEmail">Email Address</label>
+          <input type="email" id="endorserEmail" name="endorserEmail"
+                 placeholder="you@example.com" autocomplete="email" required>
+        </div>
+      </div>
+      <div class="field-grid">
+        <div class="field-group" style="max-width:300px">
+          <label class="field-label" for="endorserPhone">Phone (Optional)</label>
+          <input type="tel" id="endorserPhone" name="endorserPhone"
+                 placeholder="+1 (000) 000-0000" autocomplete="tel">
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Professional Endorsement -->
+    <section class="form-section" aria-labelledby="sec3">
+      <div class="section-header">
+        <div class="section-accent"></div>
+        <span class="section-title" id="sec3">Professional Endorsement</span>
+      </div>
+      <p style="font-size:0.83rem;color:var(--gray-600);margin-bottom:16px;line-height:1.65">
+        Please provide a brief professional endorsement regarding clinical skill, patient care, collaboration, or outcomes.
+      </p>
+      <div class="field-group">
+        <label class="field-label" for="endorsementText">Your Endorsement</label>
+        <textarea id="endorsementText" name="endorsementText"
+                  placeholder="Write your endorsement here…" rows="5" required></textarea>
+      </div>
+    </section>
+
+    <!-- 4 · Structured Ratings -->
+    <section class="form-section" aria-labelledby="sec4">
+      <div class="section-header">
+        <div class="section-accent"></div>
+        <span class="section-title" id="sec4">Structured Ratings</span>
+      </div>
+      <table class="ratings-table" role="table">
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">Excellent</th>
+            <th scope="col">Very Good</th>
+            <th scope="col">Good</th>
+            <th scope="col">Fair</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Clinical Expertise</td>
+            <td><div class="radio-wrap"><input type="radio" name="r_clinical" value="excellent" aria-label="Clinical Expertise: Excellent"></div></td>
+            <td><div class="radio-wrap"><input type="radio" name="r_clinical" value="verygood"  aria-label="Clinical Expertise: Very Good"></div></td>
+            <td><div class="radio-wrap"><input type="radio" name="r_clinical" value="good"      aria-label="Clinical Expertise: Good"></div></td>
+            <td><div class="radio-wrap"><input type="radio" name="r_clinical" value="fair"      aria-label="Clinical Expertise: Fair"></div></td>
+          </tr>
+          <tr>
+            <td>Communication &amp; Collaboration</td>
+            <td><div class="radio-wrap"><input type="radio" name="r_comms" value="excellent" aria-label="Communication & Collaboration: Excellent"></div></td>
+            <td><div class="radio-wrap"><input type="radio" name="r_comms" value="verygood"  aria-label="Communication & Collaboration: Very Good"></div></td>
+            <td><div class="radio-wrap"><input type="radio" name="r_comms" value="good"      aria-label="Communication & Collaboration: Good"></div></td>
+            <td><div class="radio-wrap"><input type="radio" name="r_comms" value="fair"      aria-label="Communication & Collaboration: Fair"></div></td>
+          </tr>
+          <tr>
+            <td>Professionalism</td>
+            <td><div class="radio-wrap"><input type="radio" name="r_prof" value="excellent" aria-label="Professionalism: Excellent"></div></td>
+            <td><div class="radio-wrap"><input type="radio" name="r_prof" value="verygood"  aria-label="Professionalism: Very Good"></div></td>
+            <td><div class="radio-wrap"><input type="radio" name="r_prof" value="good"      aria-label="Professionalism: Good"></div></td>
+            <td><div class="radio-wrap"><input type="radio" name="r_prof" value="fair"      aria-label="Professionalism: Fair"></div></td>
+          </tr>
+          <tr>
+            <td>Patient-Centered Care</td>
+            <td><div class="radio-wrap"><input type="radio" name="r_patient" value="excellent" aria-label="Patient-Centered Care: Excellent"></div></td>
+            <td><div class="radio-wrap"><input type="radio" name="r_patient" value="verygood"  aria-label="Patient-Centered Care: Very Good"></div></td>
+            <td><div class="radio-wrap"><input type="radio" name="r_patient" value="good"      aria-label="Patient-Centered Care: Good"></div></td>
+            <td><div class="radio-wrap"><input type="radio" name="r_patient" value="fair"      aria-label="Patient-Centered Care: Fair"></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 5 · Signature & Date -->
+    <section class="form-section" aria-labelledby="sec5">
+      <div class="section-header">
+        <div class="section-accent"></div>
+        <span class="section-title" id="sec5">Signature &amp; Date</span>
+      </div>
+      <div class="field-grid cols-sig">
+        <div class="field-group">
+          <span class="field-label">Signature</span>
+          <div class="signature-area" id="sigArea" tabindex="0" role="img" aria-label="Signature pad — draw your signature">
+            <canvas id="sigCanvas"></canvas>
+            <span class="sig-placeholder" id="sigPlaceholder">Draw your signature here</span>
+            <button type="button" class="sig-clear-btn" id="sigClear" aria-label="Clear signature">Clear</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="sigDate">Date</label>
+          <input type="date" id="sigDate" name="sigDate">
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · Consent -->
+    <section class="form-section" aria-labelledby="sec6">
+      <div class="section-header">
+        <div class="section-accent"></div>
+        <span class="section-title" id="sec6">Consent</span>
+      </div>
+      <label class="consent-row" for="consentCheck">
+        <input type="checkbox" id="consentCheck" name="consent" required>
+        <span class="consent-text">
+          I consent to this endorsement being used for
+          <strong>professional, credentialing, or marketing purposes</strong>
+          by Poulsen Medical, P-LLC.
+        </span>
+      </label>
+    </section>
+
+    <!-- Actions -->
+    <div class="form-actions">
+      <button type="submit" class="btn-submit">Submit Endorsement</button>
+      <button type="button" class="btn-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="error-banner" id="errorBanner" role="alert">
+      Something went wrong — please try again or email <a href="mailto:dr@poulsenmedical.com">dr@poulsenmedical.com</a> directly.
+    </div>
+
+  </form>
+
+  <!-- Footer -->
+  <footer class="form-footer">
+    <div class="footer-brand">
+      <svg class="footer-logo" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="22" cy="26" r="20" stroke="#0A0A0A" stroke-width="2.5"/>
+        <circle cx="22" cy="26" r="11" stroke="#0A0A0A" stroke-width="2.5"/>
+        <circle cx="22" cy="26" r="3.5" fill="#0A0A0A"/>
+        <line x1="29" y1="26" x2="52" y2="26" stroke="#0A0A0A" stroke-width="2.5" stroke-dasharray="4.5 3"/>
+        <circle cx="52" cy="26" r="2.5" fill="#0A0A0A"/>
+      </svg>
+      <span class="footer-text">Poulsen Medical, P-LLC &nbsp;·&nbsp; Interventional Radiology</span>
+    </div>
+    <span class="footer-note">May be submitted digitally or printed and signed by hand.</span>
+  </footer>
+
+</div><!-- /form-wrapper -->
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── Signature pad ── */
+  const canvas      = document.getElementById('sigCanvas');
+  const ctx         = canvas.getContext('2d');
+  const sigArea     = document.getElementById('sigArea');
+  const placeholder = document.getElementById('sigPlaceholder');
+  let   drawing     = false;
+  let   hasSig      = false;
+
+  function resizeCanvas() {
+    const rect = sigArea.getBoundingClientRect();
+    const dpr  = window.devicePixelRatio || 1;
+    canvas.width  = rect.width  * dpr;
+    canvas.height = 100         * dpr;
+    ctx.scale(dpr, dpr);
+    ctx.strokeStyle = '#0A0A0A';
+    ctx.lineWidth   = 1.8;
+    ctx.lineCap     = 'round';
+    ctx.lineJoin    = 'round';
+  }
+
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  function pos(e) {
+    const r = canvas.getBoundingClientRect();
+    const src = e.touches ? e.touches[0] : e;
+    return { x: src.clientX - r.left, y: src.clientY - r.top };
+  }
+
+  canvas.addEventListener('mousedown', e => {
+    drawing = true;
+    const p = pos(e);
+    ctx.beginPath(); ctx.moveTo(p.x, p.y);
+    placeholder.style.display = 'none';
+    hasSig = true;
+  });
+
+  canvas.addEventListener('mousemove', e => {
+    if (!drawing) return;
+    const p = pos(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  });
+
+  canvas.addEventListener('touchstart', e => {
+    e.preventDefault();
+    drawing = true;
+    const p = pos(e);
+    ctx.beginPath(); ctx.moveTo(p.x, p.y);
+    placeholder.style.display = 'none';
+    hasSig = true;
+  }, { passive: false });
+
+  canvas.addEventListener('touchmove', e => {
+    e.preventDefault();
+    if (!drawing) return;
+    const p = pos(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  }, { passive: false });
+
+  ['mouseup', 'mouseleave', 'touchend'].forEach(ev =>
+    canvas.addEventListener(ev, () => { drawing = false; })
+  );
+
+  document.getElementById('sigClear').addEventListener('click', () => {
+    const dpr = window.devicePixelRatio || 1;
+    ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
+    placeholder.style.display = 'flex';
+    hasSig = false;
+  });
+
+  /* ── Pre-fill today's date ── */
+  document.getElementById('sigDate').value = new Date().toISOString().slice(0, 10);
+
+  /* ── Form validation & submit ── */
+  const form      = document.getElementById('endorsementForm');
+  const submitBtn = form.querySelector('.btn-submit');
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const required = [
+      document.getElementById('endorserName'),
+      document.getElementById('endorserEmail'),
+      document.getElementById('endorsementText'),
+    ];
+
+    let valid = true;
+    required.forEach(el => {
+      if (!el.value.trim()) { el.classList.add('error'); valid = false; }
+    });
+    if (!document.getElementById('consentCheck').checked) valid = false;
+    if (!valid) return;
+
+    /* Loading state */
+    submitBtn.disabled    = true;
+    submitBtn.textContent = 'Sending…';
+
+    try {
+      const data = new FormData(form);
+      /* Attach signature as base64 if drawn */
+      if (hasSig) data.append('signature_image', canvas.toDataURL('image/png'));
+
+      const res = await fetch('https://formsubmit.co/ajax/dr@poulsenmedical.com', {
+        method:  'POST',
+        headers: { 'Accept': 'application/json' },
+        body:    data,
+      });
+
+      if (res.ok) {
+        window.location.href = 'poulsen-thankyou.html';
+      } else {
+        throw new Error('Server error');
+      }
+    } catch {
+      submitBtn.disabled    = false;
+      submitBtn.textContent = 'Submit Endorsement';
+      const banner = document.getElementById('errorBanner');
+      banner.style.display = 'block';
+      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+
+  /* Clear error state on edit */
+  form.querySelectorAll('input, textarea').forEach(el =>
+    el.addEventListener('input', () => el.classList.remove('error'))
+  );
+})();
+</script>
+</body>
+</html>
